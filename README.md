@@ -1,2 +1,3 @@
 # my_circuitpython_project
 
+CircuitPython学習用プロジェクト
