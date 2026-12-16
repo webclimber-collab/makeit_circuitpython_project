@@ -1,25 +1,25 @@
-# [3つのLEDで花火を打ち上げるプログラム]
+###########################################################
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
-# file name: fireworks.py
-#
-# PWMで明るさを変えながら、ランダムに選んだLEDを
-# パッと光らせて、ふわっと消していきます
-# 対象ボード: Raspberry Pi Pico 2 / CircuitPython
-# 配線: LEDは GP2 / GP3 / GP4（第2章と同じ配線）
-# モジュール（道具）を机の上に並べる
-import board
-import pwmio
-import random
-import time
+###########################################################
+# ファイル名: fireworks.py
+# 対象ボード: Raspberry pi pico / pico 2
+# このプログラムは: 3つのLEDを花火のようにふわっと光らせる
+###########################################################
+
+# --- 今回使用するモジュール（道具） ---
+import board # 基板（ボード）のピンを操作するためのモジュール
+import pwmio # PWM（パルス幅変調）でLEDを光らせるためのモジュール
+import random # くじ引きのようにランダムな数を出すためのモジュール
+import time # 時間を計る（待機する）ためのモジュール
 
 # LEDをPWMで使えるように準備する
 # LED_PINS という変数（バケツ）に、使うピンを入れておく
 LED_PINS = [board.GP2, board.GP3, board.GP4]
-LEDS = []
+leds = []
 for pin in LED_PINS:
     led = pwmio.PWMOut(pin, frequency=1000, duty_cycle=0)
-    LEDS.append(led)
+    leds.append(led)
 
 # PWMの最大値（いちばん明るい状態）
 BRIGHTEST = 65535
@@ -28,7 +28,7 @@ BRIGHTEST = 65535
 # 花火を1発打ち上げる
 def firework():
     # どのLEDが打ち上がるか、くじ引きで決める
-    led = random.choice(LEDS)
+    led = random.choice(leds)
     # パッと強く光る（明るさも毎回ちがう）
     led.duty_cycle = random.randint(30000, BRIGHTEST)
     # 今の明るさを変数（バケツ）に入れて、少しずつ小さくしていく
@@ -43,15 +43,15 @@ def firework():
 
 # 大きな花火：3つ全部がいっしょに開く
 def big_firework():
-    for led in LEDS:
+    for led in leds:
         led.duty_cycle = BRIGHTEST
     brightness = BRIGHTEST
     while brightness > 200:
         brightness = int(brightness * 0.8)
-        for led in LEDS:
+        for led in leds:
             led.duty_cycle = brightness
         time.sleep(0.06)
-    for led in LEDS:
+    for led in leds:
         led.duty_cycle = 0
 
 
