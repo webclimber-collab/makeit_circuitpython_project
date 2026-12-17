@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: c2-1led-5times.py
-# 対象ボード: Raspberry Pi Pi Pico / Pico 2
-# このプログラムは: LEDを5回光らせるプログラムです
+# ファイル名: ch02-01-1led-5times.py
+# 対象ボード: Raspberry Pi Pico / Pico 2
+# このプログラムは: LEDを5回光らせるプログラムです。
 ###########################################################
 
-# --- 今回使うモジュール(道具）たち ---
+# --- 今回使うモジュール（道具）たち ---
 import board #gpioのピンを使うためのモジュールです
 import digitalio #デジタル入出力を使うためのモジュールです
 import time #時間を使うためのモジュールです

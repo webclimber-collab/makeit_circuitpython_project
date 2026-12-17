@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: 3ledsPattern.py
-# このプログラムは、
+# ファイル名: ch02-05-3led-pattern.py
 # 対象ボード: Raspberry Pi Pico / Pico 2
+# このプログラムは: 指定した順番でLEDを光らせるプログラムです
 ###########################################################
 
 # --- 今回使うモジュール（道具）たち ---

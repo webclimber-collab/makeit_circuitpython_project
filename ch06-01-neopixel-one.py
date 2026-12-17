@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: neopixel-one.py
+# ファイル名: ch06-01-neopixel-one.py
 # 対象ボード: Raspberry Pi Pico / Pico 2
 # このプログラムは: NeoPixel の1個目を赤く光らせて、1秒後に消します
 ###########################################################

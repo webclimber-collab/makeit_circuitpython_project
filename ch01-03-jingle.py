@@ -2,14 +2,15 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: jingle.py
-# このプログラムはジングルベルのリズムでLEDを光らせます
+# ファイル名: ch01-03-jingle.py
+# 対象ボード: Raspberry Pi Pico / Pico 2
+# このプログラムは: ジングルベルのリズムでLEDを光らせます
 ###########################################################
 
 
 # --- 今回使用するモジュール（道具） ---
 import board          # 基板（ボード）のピンを操作するためのモジュール
-import digitalio      # デジタル入出力（LEDなど）を扱うためのモジュール
+import digitalio      # デジタル入出力（LEDなど）をあつかうためのモジュール
 import time           # 時間を計る（待機する）ためのモジュール
 
 

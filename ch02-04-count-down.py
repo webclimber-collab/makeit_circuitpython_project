@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: jingle2.py
-# このプログラムは: ジングルベルのリズムでLEDを点灯させます
+# ファイル名: ch02-04-count-down.py
 # 対象ボード: Raspberry Pi Pico / Pico 2
+# このプログラムは: 3つのLEDを全点灯させてから、1秒ごとに1つずつ消すプログラムです。
 ###########################################################
 
-#今回使うモジュール
+# --- 今回使うモジュール（道具）たち ---
 import board
 import digitalio
 import time
@@ -24,26 +24,14 @@ led3.direction = digitalio.Direction.OUTPUT
 
 # 3つのLEDをリスト（番号のついた棚）にまとめます
 leds = [led1, led2, led3]
-
-speed = 0.4
-jingle = [1,1,2,1,1,2,1,1,1,1,4]
-
+speed = 1.0
 # --- カウントダウン ---
 
 # 3つのLEDを全部点灯させます
 for led in leds:
     led.value = True
 
-# 1秒待ってから1つ消す、を繰り返します
+# 秒待ってから1つ消す、を繰り返します
 for led in leds:
     time.sleep(speed)
     led.value = False
-time.sleep(speed)
-while True:
-    for t in jingle:
-        for led in leds:
-            led.value = True
-        time.sleep(speed * t)
-        for led in leds:
-            led.value = False
-        time.sleep(speed * t / 5)

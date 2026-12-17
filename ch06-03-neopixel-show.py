@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: neopixel-show.py
+# ファイル名: ch06-03-neopixel-show.py
 # 対象ボード: Raspberry Pi Pico / Pico 2
 # このプログラムは: ボタンでアニメーションと色を切り替える光のショーです
 ###########################################################
@@ -20,7 +20,7 @@ from adafruit_led_animation.sequence import AnimationSequence
 from adafruit_led_animation import color
 
 # NeoPixel 20灯の棚を用意する（データ線は GP2）
-pixels = neopixel.NeoPixel(board.GP2, 16, brightness=0.2, auto_write=False)
+pixels = neopixel.NeoPixel(board.GP2, 20, brightness=0.2, auto_write=False)
 
 # アニメーションを4つ作って、棚に並べる
 chase = Chase(pixels, speed=0.1, color=color.AMBER, size=4, spacing=4)

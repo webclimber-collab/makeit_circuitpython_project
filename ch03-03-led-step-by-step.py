@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 webclimbers
 # SPDX-License-Identifier: MIT
 ###########################################################
-# ファイル名: led_step_by_step.py
+# ファイル名: ch03-03-led-step-by-step.py
 # 対象ボード: Raspberry Pi Pico / Pico 2
-# このプログラムはLEDをふわーっと消すプログラムです
+# このプログラムは: LEDをふわーっと消すプログラムです
 ###########################################################
 
 # 今回使うモジュール（道具）はこちら
@@ -15,9 +15,7 @@ import time   # 時間を計るための道具
 # PWMの設定（明るさを細かく変えるための準備）
 
 led = pwmio.PWMOut(board.GP2, frequency=1000, duty_cycle=0) #ledという名前でGP2を設定
-
 BRIGHTEST = 65535
-
 led.duty_cycle = BRIGHTEST   # まず、いちばん明るく光らせる
 brightness = BRIGHTEST
 
